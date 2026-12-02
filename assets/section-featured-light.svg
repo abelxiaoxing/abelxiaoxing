@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="846" height="30" viewBox="0 0 846 30" role="img">
+<title>Featured works</title>
+<style>
+.pulse { animation: pulse 2.6s ease-in-out infinite; }
+.halo { animation: halo 2.6s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes halo { 0%, 100% { opacity: 0.18; } 50% { opacity: 0.05; } }
+@media (prefers-reduced-motion: reduce) { .pulse, .halo { animation: none; } }
+</style>
+<text x="0" y="19" font-family="'JetBrains Mono','SF Mono',ui-monospace,'Cascadia Mono','Source Code Pro',Menlo,Consolas,monospace" font-size="10.5" font-weight="400" fill="#71717A" letter-spacing="1.2">FEATURED WORKS</text>
+<line x1="121" y1="15.5" x2="846" y2="15.5" stroke="#E4E4E7" stroke-width="1" />
+</svg>

@@ -1,6 +1,6 @@
 name: Update profile assets
 
-# Regenerates the local SVG cards from live GitHub/npm data once a day.
+# Regenerates the local SVG cards and README.md (alt text) from live GitHub/npm data once a day.
 # Commits only when the generated output actually differs (no empty commits).
 
 on:
@@ -37,12 +37,12 @@ jobs:
 
       - name: Commit if changed
         run: |
-          if [[ -n "$(git status --porcelain assets)" ]]; then
+          if [[ -n "$(git status --porcelain assets README.md)" ]]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add assets
+            git add assets README.md
             git commit -m "chore(profile): refresh generated assets [skip ci]"
             git push
           else
-            echo "No changes in assets/ — skipping commit."
+            echo "No changes in assets/ or README.md — skipping commit."
           fi

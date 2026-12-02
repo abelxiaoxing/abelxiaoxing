@@ -8,7 +8,7 @@
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-dark.svg">
-    <img src="./assets/focus-light.svg" width="100%" alt="Core focus: 01 Agentic Systems — persistent agent owners, plan approval with worktrees, self-verifying delivery; 02 Deep Learning & CV — PyTorch, timm, OpenCV, detection and multi-task training, spectral modeling (NIR, THz); 03 Linux & Systems — Arch Linux daily driver, Neovim, WezTerm, shell tooling, FastAPI, Docker, CI-ready delivery." />
+    <img src="./assets/focus-light.svg" width="100%" alt="Core focus: 01 Agentic Systems — Persistent agent owners; Plan approval · worktrees; Self-verifying delivery. 02 Deep Learning &amp; CV — PyTorch · timm · OpenCV; Detection &amp; multi-task; Spectral modeling — NIR · THz. 03 Linux &amp; Systems — Arch Linux daily driver; Neovim · WezTerm · shell; FastAPI · Docker · CI-ready." />
   </picture>
 </div>
 
@@ -17,15 +17,24 @@
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/telemetry-dark.svg">
-    <img src="./assets/telemetry-light.svg" width="100%" alt="GitHub telemetry: 31 public repos since 2019 with 146 stars, 1,059 contributions in the last year across 28 repositories, language mix across 25 non-fork repos, @abelxiaoxing/cadence npm downloads." />
+    <img src="./assets/telemetry-light.svg" width="100%" alt="GitHub telemetry: 32 public repos since 2019 with 147 stars, 1,567 contributions in the last year across 12 repositories, language mix across 26 non-fork repos (Python, JavaScript, C++, TypeScript, HTML), @abelxiaoxing/cadence at 13,592 npm downloads in the last month." />
   </picture>
 </div>
 
-## Featured Works
+<br />
 
 <div align="center">
-  <a href="https://github.com/abelxiaoxing/cadence"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-cadence-dark.svg"><img src="./assets/card-cadence-light.svg" width="49%" alt="Cadence — conversation-driven engineering workflow for Pi" /></picture></a><a href="https://github.com/abelxiaoxing/PatentAgent"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-patentagent-dark.svg"><img src="./assets/card-patentagent-light.svg" width="49%" alt="PatentAgent — LLM patent drafting assistant" /></picture></a>
-  <a href="https://github.com/abelxiaoxing/AbelWorkflow"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-abelworkflow-dark.svg"><img src="./assets/card-abelworkflow-light.svg" width="49%" alt="AbelWorkflow — one-command workstation setup" /></picture></a><a href="https://github.com/abelxiaoxing/PyTorchMultiTaskVision"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-pytorchmultitaskvision-dark.svg"><img src="./assets/card-pytorchmultitaskvision-light.svg" width="49%" alt="PyTorchMultiTaskVision — image classification and object detection framework" /></picture></a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/section-featured-dark.svg">
+    <img src="./assets/section-featured-light.svg" width="100%" alt="Featured works" />
+  </picture>
+</div>
+
+<div align="center">
+  <a href="https://github.com/abelxiaoxing/cadence"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-cadence-dark.svg"><img src="./assets/card-cadence-light.svg" width="49%" alt="Cadence — Conversation-driven engineering workflow for Pi — approve once, a persistent owner builds, verifies and delivers." /></picture></a>
+  <a href="https://github.com/abelxiaoxing/PatentAgent"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-patentagent-dark.svg"><img src="./assets/card-patentagent-light.svg" width="49%" alt="PatentAgent — LLM patent drafting assistant — turns a core inventive idea into structured, reviewable application documents." /></picture></a>
+  <a href="https://github.com/abelxiaoxing/AbelWorkflow"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-abelworkflow-dark.svg"><img src="./assets/card-abelworkflow-light.svg" width="49%" alt="AbelWorkflow — One-command workstation setup — installs and configures Claude Code, Codex and Pi, and deploys cadence." /></picture></a>
+  <a href="https://github.com/abelxiaoxing/PyTorchMultiTaskVision"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-pytorchmultitaskvision-dark.svg"><img src="./assets/card-pytorchmultitaskvision-light.svg" width="49%" alt="PyTorchMultiTaskVision — PyTorch framework for image classification and object detection with multi-task training." /></picture></a>
 </div>
 
 <br />
@@ -33,7 +42,7 @@
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg">
-    <img src="./assets/stack-light.svg" width="100%" alt="Technology stack: AI & Agents — RAG, function calling, MCP, multi-agent orchestration, context engineering, vLLM; Deep Learning & CV — PyTorch, timm, OpenCV, CUDA, industrial vision, multi-GPU training; Inference & Edge — ONNX, ONNX Runtime, TensorRT, Jetson, PyInstaller; Linux & Infra — Python, C++, TypeScript, Shell, Arch Linux, Neovim, Docker, FastAPI." />
+    <img src="./assets/stack-light.svg" width="100%" alt="Technology stack: AI &amp; Agents — RAG, Function Calling, MCP, Multi-Agent Orchestration, Context Engineering, vLLM; Deep Learning &amp; CV — PyTorch, timm, OpenCV, CUDA, Industrial Vision, Multi-GPU Training; Inference &amp; Edge — ONNX, ONNX Runtime, TensorRT, Jetson, PyInstaller; Linux &amp; Infra — Python, C++, TypeScript, Shell, Arch Linux, Neovim, Docker, FastAPI." />
   </picture>
 </div>
 

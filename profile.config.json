@@ -1,5 +1,5 @@
 {
-  "$comment": "Single source of truth for the GitHub profile page. Copy/wording lives here; scripts/generate_profile.mjs renders SVGs from it. `fallback` is a hand-verified snapshot used only when GitHub/npm APIs are unreachable.",
+  "$comment": "Single source of truth for the GitHub profile page. Copy/wording lives here; scripts/generate_profile.mjs renders the SVGs and README.md (via scripts/readme.template.md) from it. After changing identity.name run scripts/build_title_outline.py. `fallback` is a hand-verified snapshot used only when GitHub/npm APIs are unreachable.",
   "identity": {
     "name": "Abel",
     "handle": "abelxiaoxing",

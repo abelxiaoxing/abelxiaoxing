@@ -115,6 +115,19 @@ export function path({ d, fill = 'none', stroke, strokeWidth = 1, opacity, dash,
   return `<path ${attrs.join(' ')} />`;
 }
 
+/**
+ * Turn an em-unit, y-up outline (scripts/lib/title-outline.json) into px path data
+ * with its baseline at (x, y). The outline only holds M/L/Q/C/Z with explicit
+ * x,y pairs, so numbers strictly alternate x and y.
+ */
+export function outlinePath({ d, size, x, y }) {
+  let i = 0;
+  return d.replace(/-?\d+(?:\.\d+)?/g, (num) => {
+    const v = Number(num) * size;
+    return String(n(i++ % 2 === 0 ? x + v : y - v));
+  });
+}
+
 /** Wrap body in a standard <svg> document with a11y title and the pulse keyframes. */
 export function svgDocument({ w, h, title, body }) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img">

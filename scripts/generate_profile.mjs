@@ -4,26 +4,35 @@
  *
  * Node >= 22, native ESM, ZERO third-party runtime dependencies.
  * Pulls live data from the GitHub REST API and npm registry, then renders
- * self-contained local SVGs (dark + light) into ./assets.
+ * self-contained local SVGs (dark + light) into ./assets, and README.md from
+ * scripts/readme.template.md with alt text generated from the same data.
  *
  * All text is width-estimated and truncated defensively via
- * scripts/lib/text-metrics.mjs — no copy can overflow a card.
+ * scripts/lib/text-metrics.mjs — no copy can overflow a card. The one exception
+ * is the hero title, which ships as Inter outlines (scripts/lib/title-outline.json,
+ * rebuilt by scripts/build_title_outline.py) because <img>-embedded SVGs cannot
+ * load web fonts.
  *
  * Usage: node scripts/generate_profile.mjs
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fitText, textWidth, wrapText, fmtInt } from './lib/text-metrics.mjs';
 import {
-  THEMES, LANG_COLORS, MONO, esc, text, rect, line, circle, path as svgPath, svgDocument,
+  THEMES, LANG_COLORS, MONO, esc, text, rect, line, circle, path as svgPath, outlinePath, svgDocument,
 } from './lib/svg.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ASSETS = path.join(ROOT, 'assets');
 const CONFIG_PATH = path.join(ROOT, 'profile.config.json');
+const README_PATH = path.join(ROOT, 'README.md');
+const TEMPLATE_PATH = path.join(ROOT, 'scripts', 'readme.template.md');
+const TITLE_OUTLINE_PATH = path.join(ROOT, 'scripts', 'lib', 'title-outline.json');
 
-const config = JSON.parse(await import('node:fs/promises').then((m) => m.readFile(CONFIG_PATH, 'utf8')));
+const readJSON = (file) => JSON.parse(readFileSync(file, 'utf8'));
+const config = readJSON(CONFIG_PATH);
+const titleOutline = readJSON(TITLE_OUTLINE_PATH);
 
 /* ------------------------------------------------------------------ utils */
 
@@ -251,8 +260,16 @@ function renderHero(d, t) {
   const pill = statusPill(d, t, { x: 28, cy: 62 });
   parts.push(pill.svg);
 
-  const nameW = textWidth(d.name, { size: 46, weight: 650 });
-  parts.push(text({ x: 28, y: 140, str: d.name, size: 46, weight: 650, fill: t.text1 }));
+  const TITLE_SIZE = 46;
+  let nameW;
+  if (titleOutline.text === d.name) {
+    nameW = titleOutline.advanceEm * TITLE_SIZE;
+    parts.push(`<path d="${outlinePath({ d: titleOutline.path, size: TITLE_SIZE, x: 28, y: 140 })}" fill="${t.text1}" />`);
+  } else {
+    warn(`no title outline for "${d.name}" — run scripts/build_title_outline.py; falling back to <text>`);
+    nameW = textWidth(d.name, { size: TITLE_SIZE, weight: 650 });
+    parts.push(text({ x: 28, y: 140, str: d.name, size: TITLE_SIZE, weight: 650, fill: t.text1 }));
+  }
   parts.push(text({
     x: 28 + nameW + 16, y: 140, str: `@${d.handle}`,
     size: 15, mono: true, fill: t.text3,
@@ -328,7 +345,7 @@ function renderTelemetry(d, t) {
   // col 1 — repos (+ star count as secondary signal)
   parts.push(label(28, 'PUBLIC REPOS'));
   parts.push(value(28, fmtInt(d.publicRepos)));
-  parts.push(sub(28, `SINCE 2019 · ★${d.totalStars}`, 124));
+  parts.push(sub(28, `SINCE ${d.memberSince.slice(0, 4)} · ★${d.totalStars}`, 124));
 
   // col 2 — contributions (GitHub GraphQL contributionCalendar)
   parts.push(sep(164));
@@ -392,6 +409,20 @@ function renderTelemetry(d, t) {
   }));
 
   return svgDocument({ w: W, h: H, title: 'GitHub telemetry — repos, contributions, languages, npm downloads', body: parts.join('\n') });
+}
+
+/** Section heading in the design system (mono micro-caps + hairline) instead of a GitHub-native <h2>. */
+function renderSectionLabel(d, t, label) {
+  const W = 846, H = 30;
+  const str = label.toUpperCase();
+  const tw = textWidth(str, { size: 10.5, mono: true, letterSpacing: 1.2 });
+  return svgDocument({
+    w: W, h: H, title: label,
+    body: [
+      text({ x: 0, y: 19, str, size: 10.5, mono: true, ls: 1.2, fill: t.text3 }),
+      line({ x1: tw + 16, y1: 15.5, x2: W, y2: 15.5, stroke: t.border }),
+    ].join('\n'),
+  });
 }
 
 function renderStack(d, t) {
@@ -475,6 +506,38 @@ function renderCard(d, t, proj) {
   });
 }
 
+/* ------------------------------------------------------------------ readme */
+
+const lowerFirst = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+
+/** "DEEP LEARNING & CV" -> "Deep Learning & CV"; words of <= 3 letters (AI, CV) stay uppercase. */
+const titleCase = (s) =>
+  s.replace(/[A-Za-z]+/g, (w) => (w.length <= 3 ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1).toLowerCase()));
+
+/** README.md = scripts/readme.template.md with every {{token}} filled from the same data as the SVGs. */
+function renderReadme(d) {
+  const asset = (f) => `./assets/card-${f.repo.toLowerCase()}`;
+  const cards = config.featured.map((f) =>
+    `<a href="https://github.com/${d.handle}/${f.repo}"><picture><source media="(prefers-color-scheme: dark)" srcset="${asset(f)}-dark.svg"><img src="${asset(f)}-light.svg" width="49%" alt="${esc(`${f.title} — ${f.desc}`)}" /></picture></a>`);
+  const links = ['blog', 'zhihu', 'bilibili']
+    .map((k) => `<a href="${config.links[k]}">${k[0].toUpperCase()}${k.slice(1)}</a>`)
+    .join(' · ');
+
+  const values = {
+    'alt:hero': `${d.name} (@${d.handle}) — ${d.tagline} Currently ${lowerFirst(d.status)}.`,
+    'alt:focus': `Core focus: ${config.focus.map((f) => `${f.index} ${f.title} — ${f.lines.join('; ')}`).join('. ')}.`,
+    'alt:telemetry': `GitHub telemetry: ${d.publicRepos} public repos since ${d.memberSince.slice(0, 4)} with ${fmtInt(d.totalStars)} stars, ${fmtInt(d.contributionsLastYear)} contributions in the last year across ${d.contribRepos} repositories, language mix across ${d.reposCounted} non-fork repos (${d.languages.map((l) => l.name).join(', ')}), ${d.npm.package} at ${fmtInt(d.npm.downloads)} npm downloads in the last month.`,
+    'alt:featured': 'Featured works',
+    'alt:stack': `Technology stack: ${config.stack.map((g) => `${titleCase(g.group)} — ${g.items.join(', ')}`).join('; ')}.`,
+    cards: cards.join('\n  '),
+    footer: `${links} — ${config.identity.location}`,
+  };
+  return readFileSync(TEMPLATE_PATH, 'utf8').replace(/\{\{([\w:-]+)\}\}/g, (m, key) => {
+    if (!(key in values)) throw new Error(`readme.template.md: unknown token {{${key}}}`);
+    return key.startsWith('alt:') ? esc(values[key]) : values[key];
+  });
+}
+
 /* ------------------------------------------------------------------ main */
 
 function main(d) {
@@ -501,10 +564,14 @@ function main(d) {
     emit('focus', renderFocus(data, t));
     emit('telemetry', renderTelemetry(data, t));
     emit('stack', renderStack(data, t));
+    emit('section-featured', renderSectionLabel(data, t, 'Featured works'));
     for (const proj of d.featured) {
       emit(`card-${proj.repo.toLowerCase()}`, renderCard(data, t, proj));
     }
   }
+
+  writeFileSync(README_PATH, renderReadme(data));
+  console.log('\nWrote README.md (alt text from the same data as the SVGs).');
 
   const slug = (f) => path.relative(ROOT, f);
   console.log('\nGenerated assets:');
