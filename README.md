@@ -17,7 +17,7 @@
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/telemetry-dark.svg">
-    <img src="./assets/telemetry-light.svg" width="100%" alt="GitHub telemetry: 32 public repos since 2019 with 177 stars, 1,569 contributions in the last year across 12 repositories, language mix across 26 non-fork repos (Python, JavaScript, C++, TypeScript, HTML), @abelxiaoxing/cadence at 18,339 npm downloads in the last month." />
+    <img src="./assets/telemetry-light.svg" width="100%" alt="GitHub telemetry: 34 public repos since 2019 with 181 stars, 1,589 contributions in the last year across 13 repositories, language mix across 28 non-fork repos (Python, C++, JavaScript, TypeScript, HTML), @abelxiaoxing/cadence at 19,011 npm downloads in the last month." />
   </picture>
 </div>
 
